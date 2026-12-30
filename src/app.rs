@@ -493,6 +493,7 @@ impl App {
     fn restart_for_update(&mut self, ctx: &egui::Context) {
         if let Ok(exe) = std::env::current_exe() {
             let mut cmd = std::process::Command::new(exe);
+            cmd.arg(crate::instance::UPDATE_RESTART_FLAG);
             if let Ok(cwd) = std::env::current_dir() {
                 cmd.current_dir(cwd);
             }
